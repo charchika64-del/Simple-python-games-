@@ -60,7 +60,7 @@ permission = input("\nType 'e' to exit or just hit enter_")
 while permission != 'e':
     test_string = random.choice(text)
     cps,wpm,user_string = measure_speed(test_string)
-    accuracy,missed_chars,extra_chars,total_mistakes = check_typos(test_string,user_string)
+    accuracy,missed_chars,extra_chars,total_mistakes = check_typos(test_string.lower(),user_string)
     display_missed = missed_chars
     display_extras = extra_chars
     
