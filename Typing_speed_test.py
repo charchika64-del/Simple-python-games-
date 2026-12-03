@@ -36,7 +36,7 @@ def check_typos(original_text,user_text):
    #collecta extra characters typed by user
    for user_char in user_text:
          if user_char not in original_text:
-             extra_chars.append(user_char)
+             extra_chars.append(user_char)# You missed some spaces!
    mistakes = mistakes+len(extra_chars)
    accurate_text = len(original_text)-mistakes
    accuracy_percentage = accurate_text/len(original_text)*100
@@ -63,13 +63,15 @@ while permission != 'e':
     accuracy,missed_chars,extra_chars,total_mistakes = check_typos(test_string,user_string)
     display_missed = missed_chars
     display_extras = extra_chars
+    
     if " " in missed_chars or extra_chars:
-         display_missed =  [item for item in missed_chars if item != " "]#filters out the items except spaces
-         display_extras =  [item for item in extra_chars if item != " "]
-         if " " in missed_chars:
-             display_missed.append("spaces")
-         if " " in extra_chars:
-             display_extras.append("spaces")
+          display_missed =  [item for item in missed_chars if item != " "]#filters out the items except spaces
+          display_extras =  [item for item in extra_chars if item != " "]
+          if test_string.count(" ") > user_string.count(" "):#add 'spaces'if there are more spaces in test_string
+               display_missed.append("spaces")
+          if len(extra_chars) > 0 and " " in user_string and user_string.count(" ") > test_string.count(" "):
+               display_extras.append("spaces")
+               
     time.sleep(0.5)
     print("Wait...")
     time.sleep(0.7)
