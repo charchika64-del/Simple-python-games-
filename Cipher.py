@@ -39,7 +39,7 @@ def vigenere_cipher(phrase):
              
 print("Type 1 for caesar cipher.")   
 print("Type 2 for atbash cipher.")
-print("Type 3 for caesar cipher.")   
+print("Type 3 for vigenere cipher.")   
 print("Type 4 for to view past encryptions.")
 print("Type 5 to exit.")
 
